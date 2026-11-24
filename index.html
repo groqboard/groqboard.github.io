@@ -120,7 +120,7 @@
                         "name": "What AI model does it use?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Dictation runs on Whisper Large v3 Turbo on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on OpenAI gpt-oss models through Groq. With your own key you can also switch to OpenRouter and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from openrouter.ai."
+                                "text": "Dictation runs on Whisper Large v3 on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on OpenAI gpt-oss models through Groq. With your own key you can also switch to OpenRouter and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from openrouter.ai."
                         }
                 },
                 {
@@ -176,7 +176,7 @@
                         "name": "What is the best AI voice keyboard for Android?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "We are obviously biased, so here is what to compare on instead of taking our word for it: accuracy of the speech model, how it charges you, and whether it makes you abandon your keyboard. GroqBoard runs Whisper Large v3 Turbo on Groq's hardware; it is free with your own API key and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything."
+                                "text": "We are obviously biased, so here is what to compare on instead of taking our word for it: accuracy of the speech model, how it charges you, and whether it makes you abandon your keyboard. GroqBoard runs Whisper Large v3 on Groq's hardware; it is free with your own API key and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything."
                         }
                 }
         ]
@@ -1135,6 +1135,31 @@
             font-size: 1.1rem;
             line-height: 1.7;
         }
+
+
+        /* Models section: pick-your-model chips */
+        .models-section { padding: 5rem 2rem; }
+        .models-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+        .model-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+        .model-chip {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(245, 80, 54, 0.08);
+            border: 1px solid rgba(245, 80, 54, 0.25);
+            color: #ddd;
+            white-space: nowrap;
+        }
+        .model-chip.more { background: transparent; border-style: dashed; color: #aaa; }
+        .models-note { max-width: 760px; margin: 2rem auto 0; text-align: center; color: #aaa; font-size: 0.95rem; }
+        @media (max-width: 900px) { .models-grid { grid-template-columns: 1fr; } }
 
         .features-grid {
             max-width: 1000px;
@@ -2580,8 +2605,8 @@
             <div class="feature-card">
                 <div class="feature-icon">🔌</div>
                 <h3 class="feature-title" data-en="OpenRouter &amp; Soniox Support" data-es="Soporte para OpenRouter y Soniox">OpenRouter &amp; Soniox Support</h3>
-                <p class="feature-description" data-en="Use any provider you want: Claude, GPT, Gemini, Llama, Mistral... Get a free API key at openrouter.ai, paste it into Settings with your favorite models, and GroqBoard routes transcription, AI editing, Smart Actions, predictions, and read-aloud (TTS) through it. Prefer speed? Add a Soniox key for realtime dictation and natural TTS voices as an alternative provider." data-es="Usa el proveedor que quieras: Claude, GPT, Gemini, Llama, Mistral... Obtén una API key gratis en openrouter.ai, pégala en Configuración con los modelos que prefieras, y GroqBoard usará esos modelos para transcripción, edición con IA, Smart Actions, predicciones y lectura en voz alta (TTS). ¿Prefieres velocidad? Agrega una key de Soniox para dictado en tiempo real y voces TTS naturales como proveedor alternativo.">
-                    Use any provider you want: Claude, GPT, Gemini, Llama, Mistral... Get a free API key at <a href="https://openrouter.ai" target="_blank" rel="noopener" style="color: var(--groq-orange); text-decoration: none;">openrouter.ai</a>, paste it into Settings with your favorite models, and GroqBoard routes transcription, AI editing, Smart Actions, predictions, and read-aloud (TTS) through it. Prefer speed? Add a Soniox key for realtime dictation and natural TTS voices as an alternative provider.
+                <p class="feature-description" data-en="Use any provider you want: Claude, GPT, Gemini, Llama, Mistral... Get a free API key at openrouter.ai, paste it into Settings with your favorite models, and GroqBoard routes transcription, AI editing, Smart Actions, and read-aloud (TTS) through it. Prefer speed? Add a Soniox key for realtime dictation and natural TTS voices as an alternative provider." data-es="Usa el proveedor que quieras: Claude, GPT, Gemini, Llama, Mistral... Obtén una API key gratis en openrouter.ai, pégala en Configuración con los modelos que prefieras, y GroqBoard usará esos modelos para transcripción, edición con IA, Smart Actions y lectura en voz alta (TTS). ¿Prefieres velocidad? Agrega una key de Soniox para dictado en tiempo real y voces TTS naturales como proveedor alternativo.">
+                    Use any provider you want: Claude, GPT, Gemini, Llama, Mistral... Get a free API key at <a href="https://openrouter.ai" target="_blank" rel="noopener" style="color: var(--groq-orange); text-decoration: none;">openrouter.ai</a>, paste it into Settings with your favorite models, and GroqBoard routes transcription, AI editing, Smart Actions, and read-aloud (TTS) through it. Prefer speed? Add a Soniox key for realtime dictation and natural TTS voices as an alternative provider.
                 </p>
             </div>
             <div class="feature-card">
@@ -2643,6 +2668,65 @@
                 </p>
             </div>
         </div>
+    </section>
+
+    <!-- Models Section: bring your own OpenRouter key -->
+    <section class="models-section" id="models">
+        <div class="section-header">
+            <div class="section-label" data-en="Your Models" data-es="Tus Modelos">Your Models</div>
+            <h2 class="section-title" data-en="Pick the AI Behind Every Feature" data-es="Elige la IA Detrás de Cada Función">Pick the AI Behind Every Feature</h2>
+            <p class="section-description" data-en="Groq is the fast default. Paste your own OpenRouter key and choose a different model for dictation, read-aloud and AI editing, each one separately. No other voice keyboard lets you do this." data-es="Groq es el rápido de siempre. Pega tu propia llave de OpenRouter y elige otro modelo para el dictado, la lectura en voz alta y la edición con IA, cada uno por separado. Ningún otro teclado de voz te deja hacer esto.">Groq is the fast default. Paste your own OpenRouter key and choose a different model for dictation, read-aloud and AI editing, each one separately. No other voice keyboard lets you do this.</p>
+        </div>
+        <div class="models-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎙️</div>
+                <h3 class="feature-title" data-en="Dictation (STT)" data-es="Dictado (STT)">Dictation (STT)</h3>
+                <p class="feature-description" data-en="The newest speech-to-text models, ready to pick from a list." data-es="Los modelos de voz a texto más nuevos, listos para elegir de una lista.">The newest speech-to-text models, ready to pick from a list.</p>
+                <div class="model-chips">
+                    <span class="model-chip">Grok STT 2.0</span>
+                    <span class="model-chip">GPT Transcribe</span>
+                    <span class="model-chip">ElevenLabs Scribe v2</span>
+                    <span class="model-chip">Deepgram Nova-3</span>
+                    <span class="model-chip">Voxtral 3.0</span>
+                    <span class="model-chip">AssemblyAI Universal-3.6</span>
+                    <span class="model-chip">Google Chirp 3</span>
+                    <span class="model-chip">Qwen3 ASR</span>
+                    <span class="model-chip">Parakeet</span>
+                    <span class="model-chip">MAI-Transcribe 2</span>
+                    <span class="model-chip more" data-en="+ any model ID" data-es="+ cualquier modelo">+ any model ID</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔊</div>
+                <h3 class="feature-title" data-en="Read-Aloud Voices (TTS)" data-es="Voces de Lectura (TTS)">Read-Aloud Voices (TTS)</h3>
+                <p class="feature-description" data-en="Natural voices in many languages and accents." data-es="Voces naturales en muchos idiomas y acentos.">Natural voices in many languages and accents.</p>
+                <div class="model-chips">
+                    <span class="model-chip">Gemini 3.8 Flash TTS</span>
+                    <span class="model-chip">MAI-Voice 2.1</span>
+                    <span class="model-chip">Grok Voice</span>
+                    <span class="model-chip">Voxtral TTS 3.0</span>
+                    <span class="model-chip">Kokoro</span>
+                    <span class="model-chip more" data-en="+ any model ID" data-es="+ cualquier modelo">+ any model ID</span>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title" data-en="AI Editing (LLM)" data-es="Edición con IA (LLM)">AI Editing (LLM)</h3>
+                <p class="feature-description" data-en="The model that rewrites, translates and runs your Smart Actions." data-es="El modelo que reescribe, traduce y corre tus Smart Actions.">The model that rewrites, translates and runs your Smart Actions.</p>
+                <div class="model-chips">
+                    <span class="model-chip">Claude Haiku 5.5</span>
+                    <span class="model-chip">GPT-6 Luna</span>
+                    <span class="model-chip">Gemini 3.5 Flash Lite</span>
+                    <span class="model-chip">DeepSeek V4.1</span>
+                    <span class="model-chip">MiniMax M3.1</span>
+                    <span class="model-chip">Meta Muse Ember</span>
+                    <span class="model-chip">GLM-5.3</span>
+                    <span class="model-chip">MiMo V2.6</span>
+                    <span class="model-chip more" data-en="+ any model ID" data-es="+ cualquier modelo">+ any model ID</span>
+                </div>
+            </div>
+        </div>
+        <p class="models-note" data-en="Want something that is not on the list? Choose Other and paste any OpenRouter model ID. New models work the day they come out, no app update needed." data-es="¿Quieres uno que no está en la lista? Elige Other y pega el ID de cualquier modelo de OpenRouter. Los modelos nuevos funcionan el mismo día que salen, sin actualizar la app.">Want something that is not on the list? Choose Other and paste any OpenRouter model ID. New models work the day they come out, no app update needed.</p>
     </section>
 
     <!-- Wear OS Section -->
@@ -3011,7 +3095,7 @@
 
                 <div class="faq-item">
                     <div class="faq-q" data-en="What AI model does it use?" data-es="¿Qué modelo de IA usa?">What AI model does it use?</div>
-                    <p class="faq-a" data-en="Dictation runs on Whisper Large v3 Turbo on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on OpenAI gpt-oss models through Groq. With your own key you can also switch to OpenRouter and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from openrouter.ai." data-es="El dictado usa Whisper Large v3 Turbo en el hardware de Groq, una de las combinaciones más rápidas y precisas que existen para voz a texto. Las predicciones, la edición con IA y Smart Actions usan modelos gpt-oss de OpenAI a través de Groq. Con tu propia llave también puedes cambiar a OpenRouter y elegir el modelo que quieras: Claude, GPT, Gemini, Llama, Mistral y más, pegando una llave de openrouter.ai.">Dictation runs on <strong>Whisper Large v3 Turbo</strong> on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on <strong>OpenAI gpt-oss models</strong> through Groq. With your own key you can also switch to <strong>OpenRouter</strong> and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a>.</p>
+                    <p class="faq-a" data-en="Dictation runs on Whisper Large v3 on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on OpenAI gpt-oss models through Groq. With your own key you can also switch to OpenRouter and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from openrouter.ai." data-es="El dictado usa Whisper Large v3 en el hardware de Groq, una de las combinaciones más rápidas y precisas que existen para voz a texto. Las predicciones, la edición con IA y Smart Actions usan modelos gpt-oss de OpenAI a través de Groq. Con tu propia llave también puedes cambiar a OpenRouter y elegir el modelo que quieras: Claude, GPT, Gemini, Llama, Mistral y más, pegando una llave de openrouter.ai.">Dictation runs on <strong>Whisper Large v3</strong> on Groq's hardware, one of the fastest and most accurate speech-to-text setups available. Predictions, AI editing and Smart Actions run on <strong>OpenAI gpt-oss models</strong> through Groq. With your own key you can also switch to <strong>OpenRouter</strong> and pick any model you want: Claude, GPT, Gemini, Llama, Mistral and more, by pasting a key from <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a>.</p>
                 </div>
 
                 <div class="faq-item">
@@ -3046,7 +3130,7 @@
 
                 <div class="faq-item">
                     <div class="faq-q" data-en="What is the best AI voice keyboard for Android?" data-es="¿Cuál es el mejor teclado de voz con IA para Android?">What is the best AI voice keyboard for Android?</div>
-                    <p class="faq-a" data-en="We are obviously biased, so here is what to compare on instead of taking our word for it: accuracy of the speech model, how it charges you, and whether it makes you abandon your keyboard. GroqBoard runs Whisper Large v3 Turbo on Groq's hardware; it is free with your own API key and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything." data-es="Obviamente somos parciales, así que mejor te decimos qué comparar en vez de creernos: la precisión del modelo de voz, cómo te cobran, y si te obliga a abandonar tu teclado. GroqBoard usa Whisper Large v3 Turbo en el hardware de Groq; es gratis con tu propia API key y unos $2.99 al mes si quieres la llave incluida, contra los $10 a $30 mensuales que cobran los demás; y desde la v10 se acopla a Gboard, SwiftKey o el Teclado Samsung en vez de reemplazarlos. Puedes verificar las tres cosas sin pagar nada.">We are obviously biased, so here is what to compare on instead of taking our word for it: <strong>accuracy of the speech model</strong>, <strong>how it charges you</strong>, and <strong>whether it makes you abandon your keyboard</strong>. GroqBoard runs Whisper Large v3 Turbo on Groq's hardware; it is <strong>free with your own API key</strong> and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything.</p>
+                    <p class="faq-a" data-en="We are obviously biased, so here is what to compare on instead of taking our word for it: accuracy of the speech model, how it charges you, and whether it makes you abandon your keyboard. GroqBoard runs Whisper Large v3 on Groq's hardware; it is free with your own API key and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything." data-es="Obviamente somos parciales, así que mejor te decimos qué comparar en vez de creernos: la precisión del modelo de voz, cómo te cobran, y si te obliga a abandonar tu teclado. GroqBoard usa Whisper Large v3 en el hardware de Groq; es gratis con tu propia API key y unos $2.99 al mes si quieres la llave incluida, contra los $10 a $30 mensuales que cobran los demás; y desde la v10 se acopla a Gboard, SwiftKey o el Teclado Samsung en vez de reemplazarlos. Puedes verificar las tres cosas sin pagar nada.">We are obviously biased, so here is what to compare on instead of taking our word for it: <strong>accuracy of the speech model</strong>, <strong>how it charges you</strong>, and <strong>whether it makes you abandon your keyboard</strong>. GroqBoard runs Whisper Large v3 on Groq's hardware; it is <strong>free with your own API key</strong> and about $2.99 a month if you want the key included, against the $10 to $30 a month the others charge; and since v10 it docks onto Gboard, SwiftKey or Samsung Keyboard rather than replacing them. You can check all three claims without paying anything.</p>
                 </div>
 
             </div>
